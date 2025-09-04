@@ -28,12 +28,12 @@ class Story(models.Model):
         return self.title
 
     def save(self, *args, **kwargs):
-        if not self.slug:  # Only generate slug if empty
-            base_slug = slugify(self.title)
-            slug = base_slug
-            counter = 1
-            while Story.objects.filter(slug=slug).exclude(pk=self.pk).exists():
-                slug = f"{base_slug}-{counter}"
-                counter += 1
-            self.slug = slug
+        base_slug = slugify(self.title)
+        slug = base_slug
+        counter = 1
+        while Story.objects.filter(slug=slug).exclude(pk=self.pk).exists():
+            slug = f"{base_slug}-{counter}"
+            counter += 1
+        self.slug = slug  # ✅ Always update slug
         super().save(*args, **kwargs)
+
