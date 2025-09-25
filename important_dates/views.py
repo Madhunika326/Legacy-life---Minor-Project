@@ -8,7 +8,6 @@ def important_dates_view(request):
         {"date": "April 7", "event": "World Health Day"},
         {"date": "June 6", "event": "National Transplant Week (UK)"},
         {"date": "August 13", "event": "World Organ Donation Day"},
-        {"date": "September 25", "event": "World Heart Day"},
         {"date": "October 10", "event": "World Mental Health Day"},
         {"date": "November", "event": "National Donor Sabbath (USA)"},
         {"date": "December 3", "event": "International Day of Persons with Disabilities"},
